@@ -1,0 +1,47 @@
+/* IT Verse blog posts data — newest first. The weekly automation prepends new posts here. */
+window.BLOG_POSTS = [
+  {
+    "slug": "how-restaurant-pos-saves-time-and-money",
+    "title": "How a Restaurant POS Saves Time and Money Every Single Day",
+    "category": "Business/POS Tips",
+    "date": "2026-12-28",
+    "excerpt": "Lost orders, slow billing and guesswork stock quietly eat a restaurant's profit. Here is how a proper Restaurant POS fixes each leak — table by table, bill by bill.",
+    "keywords": "restaurant POS Pakistan, restaurant POS software, POS for restaurants Sahiwal, kitchen order system, table management software, restaurant billing software",
+    "icon": "🍽️",
+    "read": 4,
+    "url": "blog/how-restaurant-pos-saves-time-and-money.html"
+  },
+  {
+    "slug": "why-kids-should-learn-ai-and-it-skills-early",
+    "title": "Why Kids Should Learn AI and IT Skills Early (Ages 7–16)",
+    "category": "Training",
+    "date": "2026-12-21",
+    "excerpt": "Children already spend hours on screens. The question is whether that time only entertains them — or also builds skills, confidence and a future career.",
+    "keywords": "AI course for kids Pakistan, computer course for kids Sahiwal, AI Creator for Kids, IT skills for children, kids coding Pakistan, future skills for kids",
+    "icon": "🤖",
+    "read": 4,
+    "url": "blog/why-kids-should-learn-ai-and-it-skills-early.html"
+  },
+  {
+    "slug": "expiry-and-stock-problems-pos-solves",
+    "title": "Expiry, Stock and Udhaar: The Hidden Problems Eating Your Store's Profit",
+    "category": "Business/POS Tips",
+    "date": "2026-12-14",
+    "excerpt": "Expired medicine on the shelf, stock that finishes without warning, and udhaar written in a notebook nobody can read — these silent problems cost pharmacies and general stores every month.",
+    "keywords": "pharmacy POS Pakistan, general store POS, expiry alert software, inventory software Pakistan, udhaar khata app, barcode billing software Sahiwal",
+    "icon": "📦",
+    "read": 4,
+    "url": "blog/expiry-and-stock-problems-pos-solves.html"
+  },
+  {
+    "slug": "it-skills-career-guide-pakistan-freelancing-jobs",
+    "title": "IT Skills in Pakistan: A Practical Guide to Jobs, Freelancing and Online Earning",
+    "category": "IT Skills",
+    "date": "2026-12-07",
+    "excerpt": "Web development, app development, Python, design, marketing — which skill should you learn, how long does it take, and how do people actually start earning? A no-hype guide.",
+    "keywords": "IT skills Pakistan, freelancing Pakistan, online earning Pakistan, web development course Sahiwal, computer courses Sahiwal, learn Python Pakistan, MERN stack course",
+    "icon": "💻",
+    "read": 4,
+    "url": "blog/it-skills-career-guide-pakistan-freelancing-jobs.html"
+  }
+];

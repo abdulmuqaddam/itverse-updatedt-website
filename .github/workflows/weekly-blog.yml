@@ -1,0 +1,81 @@
+name: Weekly Blog (Free Auto Publish)
+
+# Runs every Monday 10:00 AM Pakistan time (05:00 UTC).
+# You can also run it anytime manually: GitHub repo > Actions > Weekly Blog > Run workflow.
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate this week's blog article (Gemini free tier)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Optional: change the model if Google renames it (free-tier model).
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash-lite' }}
+          SITE_URL: https://itverse.pk
+        run: node scripts/generate-blog.js
+
+      - name: Commit new article back to the repository
+        run: |
+          git config user.name "IT Verse Blog Bot"
+          git config user.email "contact@itverse.pk"
+          git add blog blog.html assets/js/blog-data.js sitemap.xml state.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Weekly blog: $(node -e "console.log(require('./.last-post.json').title)")"
+            git push
+          fi
+
+      - name: Upload blog files to hosting (FTP)
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          # Optional secret: folder on hosting, default public_html
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR || 'public_html' }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "FTP secrets not set — skipping upload. Article is committed in the repo."
+            echo "Add FTP_HOST, FTP_USERNAME, FTP_PASSWORD secrets to enable auto-upload. See README."
+            exit 0
+          fi
+          SLUG=$(node -e "console.log(require('./.last-post.json').slug)")
+          BASE="ftp://${FTP_HOST}/${FTP_SERVER_DIR}"
+          upload() {
+            echo "Uploading $1"
+            curl --fail --silent --show-error --ftp-create-dirs \
+              --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
+              -T "$1" "${BASE}/$1"
+          }
+          upload "blog/${SLUG}.html"
+          upload "blog.html"
+          upload "assets/js/blog-data.js"
+          upload "assets/js/blog.js"
+          upload "assets/css/style.css"
+          upload "assets/img/blog-cover.png"
+          upload "sitemap.xml"
+          upload "robots.txt"
+          echo "Blog live: https://itverse.pk/blog/${SLUG}.html"
+
+      - name: Post to Facebook, Instagram and LinkedIn (Buffer free)
+        continue-on-error: true
+        env:
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          BUFFER_PROFILE_IDS: ${{ secrets.BUFFER_PROFILE_IDS }}
+        run: node scripts/post-social.js
