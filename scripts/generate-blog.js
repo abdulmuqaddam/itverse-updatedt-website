@@ -220,6 +220,14 @@ async function main() {
     }
   }
 
+  /* ---- fill defaults for optional fields some models omit ---- */
+  if (!article.socialCaption || String(article.socialCaption).trim().length < 10)
+    article.socialCaption = `New on the IT Verse Blog: ${article.title || topic.topic}. Read the full article on itverse.pk and tell us what you think.`;
+  if (!article.hashtags) article.hashtags = '#ITVerseSolutions #Sahiwal #Pakistan';
+  if (!article.keywords) article.keywords = 'IT Verse Solutions, Sahiwal, Pakistan';
+  if (!article.metaDescription) article.metaDescription = String(article.excerpt || article.title || topic.topic).slice(0, 155);
+  if (!article.excerpt) article.excerpt = String(article.metaDescription || article.title || topic.topic);
+
   /* ---- validate ---- */
   for (const field of ['title', 'excerpt', 'metaDescription', 'keywords', 'bodyHtml', 'socialCaption']) {
     if (!article[field] || String(article[field]).trim().length < 10) {
