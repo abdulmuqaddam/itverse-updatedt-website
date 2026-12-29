@@ -1,6 +1,18 @@
 /* IT Verse blog posts data — newest first. The weekly automation prepends new posts here. */
 window.BLOG_POSTS = [
   {
+    "slug": "what-parents-should-look-for-in-a-computer-course-for-kids",
+    "title": "What Parents Should Look for in a Computer Course for Kids",
+    "category": "Training",
+    "date": "2026-12-29",
+    "excerpt": "Discover how to choose the right computer course for your child, balancing screen time with productive tech skills for the future.",
+    "keywords": "computer course for kids, kids coding Sahiwal, IT training institute Sahiwal, AI Creator for Kids, IT Verse Solutions",
+    "icon": "🎓",
+    "cover": "assets/img/blog/kids-ai.jpg",
+    "read": 3,
+    "url": "blog/what-parents-should-look-for-in-a-computer-course-for-kids.html"
+  },
+  {
     "slug": "web-development-vs-app-development-which-should-you-learn-first",
     "title": "Web Development vs App Development: Which Should You Learn First?",
     "category": "IT Skills",
