@@ -17,7 +17,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE_URL = (process.env.SITE_URL || 'https://itverse.pk').replace(/\/$/, '');
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const CATEGORIES = ['Tech', 'IT Skills', 'Business/POS Tips', 'Training'];
 const ICONS = { 'Tech': '🚀', 'IT Skills': '💻', 'Business/POS Tips': '📦', 'Training': '🎓' };
 const CTA = {
@@ -26,6 +26,41 @@ const CTA = {
   'Business/POS Tips': ['Try our POS free for 7 days', 'Separate POS systems for restaurants, pharmacies, general stores, cosmetics and garments — works without internet.', '../products.html', 'Explore POS Products'],
   'Training': ['Learn practically, earn confidently', 'Project-based IT training in Sahiwal, including AI Creator for Kids (ages 7-16) and FYP Consultancy.', '../training.html', 'See All Courses']
 };
+
+
+/* ---------- real cover photo library (assets/img/blog/*.jpg) ----------
+ * Picks the photo that matches the blog type by topic/title keywords,
+ * falling back to a sensible photo per category. No API key needed. */
+const COVER_RULES = [
+  [/pharmacy|medicine|medical store|tablet|generic/, 'pharmacy'],
+  [/cosmetic|makeup|beauty product|lipstick|shade|skincare/, 'cosmetics'],
+  [/beauty parlour|beauty parlor|salon|parlour|parlor/, 'beauty-parlour'],
+  [/garment|cloth|fashion|boutique|size and colou?r|article number/, 'garments'],
+  [/masjid|madrassa|mosque|donor|talaba/, 'masjid'],
+  [/school|student management|teacher|attendance|homework|exam|fee collection/, 'school'],
+  [/kids|children|child|parent|young learner|ages 7/, 'kids-ai'],
+  [/restaurant|kitchen|dine|menu|table management|cafe|food business/, 'restaurant'],
+  [/delivery|rider|online order|order-verse|orderverse|cod/, 'food-delivery'],
+  [/general store|grocery|kirana|udhaar|khata|barcode billing|counter sale/, 'general-store'],
+  [/freelanc|online earning|remote work|fiverr|upwork/, 'freelancing'],
+  [/digital marketing|social media|seo|instagram marketing|facebook ads|content marketing/, 'digital-marketing'],
+  [/mobile app|android app|ios app|app development|smartphone/, 'mobile-app'],
+  [/web development|website|mern|react|javascript|python|java|c\+\+|programming|coding|software developer/, 'web-development'],
+  [/training|course|learn|skill|career|fyp|final year|university/, 'training'],
+  [/pos|inventory|stock|expiry|billing|sales report|business|profit|shop|store/, 'business-growth'],
+  [/ai |artificial intelligence|tech|cloud|software|automation/, 'web-development']
+];
+const COVER_BY_CATEGORY = {
+  'Tech': 'web-development', 'IT Skills': 'freelancing',
+  'Business/POS Tips': 'business-growth', 'Training': 'training'
+};
+function selectCover(category, text) {
+  const t = String(text || '').toLowerCase();
+  for (const [re, name] of COVER_RULES) {
+    if (re.test(t)) return `assets/img/blog/${name}.jpg`;
+  }
+  return `assets/img/blog/${COVER_BY_CATEGORY[category] || 'business-growth'}.jpg`;
+}
 
 function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
 function write(rel, content) {
@@ -143,11 +178,10 @@ function mockArticle(topic) {
 }
 
 function cardHtml(p) {
-  const bars = [42,66,50,84,58,95,70,46].map(h => `<i style="height:${h}%"></i>`).join('');
+  const cover = p.cover || selectCover(p.category, `${p.title} ${p.keywords || ''}`);
   const search = esc(`${p.title} ${p.excerpt} ${p.category} ${p.keywords || ''}`.toLowerCase());
   return `<article class="card blog-card" data-category="${esc(p.category)}" data-search="${search}">
-      <a class="blog-cover" href="${p.url}"><span class="blog-cover-icon">${p.icon}</span><span class="pv-chip">${esc(p.category)}</span>
-      <div class="pv-bars">${bars}</div></a>
+      <a class="blog-cover" href="${p.url}"><img src="${cover}" alt="${esc(p.title)}" loading="lazy"><span class="pv-chip">${esc(p.category)}</span></a>
       <div class="blog-meta"><span>📅 ${fmtDate(p.date)}</span><span>⏱️ ${p.read} min read</span></div>
       <h3><a href="${p.url}">${esc(p.title)}</a></h3>
       <p>${esc(p.excerpt)}</p>
@@ -195,13 +229,14 @@ async function main() {
   const post = {
     slug, title: article.title.trim(), category: article.category, date: today,
     excerpt: article.excerpt.trim(), keywords: article.keywords.trim(), icon: topic.icon || ICONS[article.category] || '📝',
+    cover: selectCover(article.category, `${topic.topic} ${article.title} ${article.keywords}`),
     read: Math.max(3, Math.round(wordCount / 200)), url: `blog/${slug}.html`
   };
   const postUrl = `${SITE_URL}/blog/${slug}.html`;
 
   /* ---- render post page ---- */
   const related = posts.slice(0, 3).map(q =>
-    `<a class="blog-rel" href="${q.slug}.html"><span class="blog-rel-icon">${q.icon}</span>` +
+    `<a class="blog-rel" href="${q.slug}.html"><span class="blog-rel-icon"><img src="../${q.cover || selectCover(q.category, q.title)}" alt="" loading="lazy"></span>` +
     `<span><small>${esc(q.category)} · ${fmtDate(q.date)}</small><b>${esc(q.title)}</b></span></a>`).join('');
   const [ctaTitle, ctaText, ctaLink, ctaBtn] = CTA[article.category];
   const jsonLd = JSON.stringify({
@@ -209,13 +244,14 @@ async function main() {
     description: article.metaDescription, datePublished: today, dateModified: today,
     author: { '@type': 'Organization', name: 'IT Verse Solutions', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'IT Verse Solutions', logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/img/logo.png` } },
-    image: `${SITE_URL}/assets/img/blog-cover.png`, mainEntityOfPage: postUrl, articleSection: article.category
+    image: `${SITE_URL}/${post.cover}`, mainEntityOfPage: postUrl, articleSection: article.category
   });
   let page = read('templates/post-template.html');
   const fill = {
     TITLE: esc(post.title), META_DESCRIPTION: esc(article.metaDescription.slice(0, 160)),
     KEYWORDS: esc(article.keywords), POST_URL: postUrl, JSON_LD: jsonLd,
     CATEGORY: esc(article.category), EXCERPT: esc(post.excerpt), ICON: post.icon,
+    COVER_PATH: post.cover, COVER_URL: `${SITE_URL}/${post.cover}`,
     DATE_FORMATTED: fmtDate(today), READ_MINUTES: post.read, BODY_HTML: article.bodyHtml,
     CTA_TITLE: esc(ctaTitle), CTA_TEXT: esc(ctaText), CTA_LINK: ctaLink, CTA_BTN: esc(ctaBtn),
     RELATED_HTML: related
@@ -253,7 +289,7 @@ async function main() {
     title: post.title, url: postUrl, slug, category: article.category,
     caption: article.socialCaption.trim(),
     hashtags: (article.hashtags || '#ITVerseSolutions').trim(),
-    coverUrl: `${SITE_URL}/assets/img/blog-cover.png`
+    coverUrl: `${SITE_URL}/${post.cover}`, coverPath: post.cover
   }, null, 2) + '\n');
 
   console.log(`Published: ${postUrl}`);

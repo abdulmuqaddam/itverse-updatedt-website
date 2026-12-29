@@ -26,7 +26,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Optional: change the model if Google renames it (free-tier model).
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash-lite' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           SITE_URL: https://itverse.pk
         run: node scripts/generate-blog.js
 
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "IT Verse Blog Bot"
           git config user.email "contact@itverse.pk"
-          git add blog blog.html assets/js/blog-data.js sitemap.xml state.json
+          git add blog blog.html assets/js/blog-data.js assets/img/blog sitemap.xml state.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
@@ -68,7 +68,8 @@ jobs:
           upload "assets/js/blog-data.js"
           upload "assets/js/blog.js"
           upload "assets/css/style.css"
-          upload "assets/img/blog-cover.png"
+          COVER=$(node -e "console.log(require('./.last-post.json').coverPath || 'assets/img/blog-cover.png')")
+          upload "$COVER"
           upload "sitemap.xml"
           upload "robots.txt"
           echo "Blog live: https://itverse.pk/blog/${SLUG}.html"
