@@ -59,9 +59,15 @@ jobs:
           BASE="ftp://${FTP_HOST}/${FTP_SERVER_DIR}"
           upload() {
             echo "Uploading $1"
-            curl --fail --silent --show-error --ftp-create-dirs \
+            if curl --fail --silent --show-error --connect-timeout 20 --ftp-create-dirs \
               --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
-              -T "$1" "${BASE}/$1"
+              -T "$1" "${BASE}/$1"; then
+              return 0
+            fi
+            echo "FTP failed, trying SFTP (port 22)..."
+            curl --fail --silent --show-error --connect-timeout 20 --insecure \
+              --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
+              -T "$1" "sftp://${FTP_HOST}/home/${FTP_USERNAME}/${FTP_SERVER_DIR}/$1"
           }
           upload "blog/${SLUG}.html"
           upload "blog.html"
