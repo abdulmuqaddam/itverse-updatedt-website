@@ -144,22 +144,34 @@ Reply with ONLY a JSON object, no markdown fences:
 async function callGemini(prompt) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY secret is missing. Add it in GitHub repo Settings > Secrets and variables > Actions.');
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' }
-    })
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(`Gemini API error ${res.status}: ${JSON.stringify(data).slice(0, 500)}`);
+  const models = [MODEL, 'gemini-3.8-flash', 'gemini-3.1-flash-lite'].filter((m,i,a)=>a.indexOf(m)===i);
+  let lastErr;
+  for (const model of models) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(`Gemini API error ${res.status}: ${JSON.stringify(data).slice(0, 500)}`);
+        const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+        if (!text) throw new Error('Gemini returned an empty response.');
+        if (model !== MODEL) console.log(`Used fallback model ${model}`);
+        return text;
+      } catch (e) {
+        lastErr = e;
+        console.log(`Gemini ${model} attempt ${attempt} failed: ${e.message.slice(0,160)}`);
+        if (attempt < 3) await new Promise(r => setTimeout(r, attempt * 15000));
+      }
+    }
   }
-  const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
-  if (!text) throw new Error('Gemini returned an empty response.');
-  return text;
+  throw lastErr;
 }
 
 function mockArticle(topic) {
