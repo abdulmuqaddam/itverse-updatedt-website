@@ -1,6 +1,18 @@
 /* IT Verse blog posts data — newest first. The weekly automation prepends new posts here. */
 window.BLOG_POSTS = [
   {
+    "slug": "how-ai-tools-are-changing-small-businesses-in-pakistan",
+    "title": "How AI Tools Are Changing Small Businesses in Pakistan",
+    "category": "Tech",
+    "date": "2026-12-29",
+    "excerpt": "Discover how small businesses across Pakistan are leveraging practical AI tools to streamline daily operations, manage inventory, and improve customer service without huge budgets.",
+    "keywords": "AI tools, small business Pakistan, business automation, IT Verse Solutions, Sahiwal tech, digital transformation",
+    "icon": "🚀",
+    "cover": "assets/img/blog/business-growth.jpg",
+    "read": 3,
+    "url": "blog/how-ai-tools-are-changing-small-businesses-in-pakistan.html"
+  },
+  {
     "slug": "how-restaurant-pos-saves-time-and-money",
     "cover": "assets/img/blog/restaurant.jpg",
     "title": "How a Restaurant POS Saves Time and Money Every Single Day",
