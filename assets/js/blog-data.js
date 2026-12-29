@@ -2,6 +2,7 @@
 window.BLOG_POSTS = [
   {
     "slug": "how-restaurant-pos-saves-time-and-money",
+    "cover": "assets/img/blog/restaurant.jpg",
     "title": "How a Restaurant POS Saves Time and Money Every Single Day",
     "category": "Business/POS Tips",
     "date": "2026-12-28",
@@ -13,6 +14,7 @@ window.BLOG_POSTS = [
   },
   {
     "slug": "why-kids-should-learn-ai-and-it-skills-early",
+    "cover": "assets/img/blog/kids-ai.jpg",
     "title": "Why Kids Should Learn AI and IT Skills Early (Ages 7–16)",
     "category": "Training",
     "date": "2026-12-21",
@@ -24,6 +26,7 @@ window.BLOG_POSTS = [
   },
   {
     "slug": "expiry-and-stock-problems-pos-solves",
+    "cover": "assets/img/blog/pharmacy.jpg",
     "title": "Expiry, Stock and Udhaar: The Hidden Problems Eating Your Store's Profit",
     "category": "Business/POS Tips",
     "date": "2026-12-14",
@@ -35,6 +38,7 @@ window.BLOG_POSTS = [
   },
   {
     "slug": "it-skills-career-guide-pakistan-freelancing-jobs",
+    "cover": "assets/img/blog/freelancing.jpg",
     "title": "IT Skills in Pakistan: A Practical Guide to Jobs, Freelancing and Online Earning",
     "category": "IT Skills",
     "date": "2026-12-07",
