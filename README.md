@@ -43,22 +43,23 @@ Repo mein: **Settings → Secrets and variables → Actions → New repository s
 | `FTP_USERNAME` | FTP username |
 | `FTP_PASSWORD` | FTP password |
 | `FTP_SERVER_DIR` | *(optional)* Agar website `public_html` ke ilawa kisi folder mein hai to woh likhein, warna secret banayein hi nahi |
-| `BUFFER_ACCESS_TOKEN` | Step 4 se milega |
-| `BUFFER_PROFILE_IDS` | Step 4 se milega (comma-separated) |
+| `BUFFER_API_KEY` | Step 4 se milega (sirf ek secret — channels khud mil jayenge, IDs copy nahi karni) |
 
 Agar FTP secrets na bhi dein to article repo mein commit ho jayega, lekin website par upload nahi hoga.
-Buffer secrets na dein to blog publish hoga, sirf social post skip hoga.
+Buffer secret na dein to blog publish hoga, sirf social post skip hoga.
 
 ### Step 4: Buffer free account (Facebook + Instagram + LinkedIn)
-1. [buffer.com](https://buffer.com) par free account banayein.
+1. [buffer.com](https://buffer.com) par free account banayein, email verify karein.
 2. **Connect channels**: Facebook Page, Instagram (Business/Creator account), LinkedIn.
    Free plan mein **3 channels** hain — yehi teen rakhein. **TikTok free plan mein shamil nahi**,
    wahan post manual karna hoga (ya 3 channels mein TikTok ko kisi ek ki jagah rakhein).
-3. Buffer API access token lein: Buffer **Settings → API** (developer apps) se access token banayein.
-4. Profile/Channel IDs: browser mein ye URL kholein (apna token laga kar):
-   `https://api.bufferapp.com/1/profiles.json?access_token=YOUR_TOKEN`
-   Har channel ki `id` copy kar ke comma se jor dein, masalan: `id1,id2,id3`
-5. Token aur IDs ko Step 3 wale secrets mein add kar dein.
+3. API key banayein: Buffer **Settings → API → Personal Access → + New Key**.
+   Saari permissions tick rehne dein (default) aur expiry **1 year** choose karein.
+   **Note:** Buffer ki purani REST API 1 February 2027 ko band ho rahi hai — yeh system
+   nayi GraphQL API use karta hai, is liye sirf yeh ek `BUFFER_API_KEY` secret chahiye.
+   Channel/profile IDs copy karne ki zaroorat nahi, script khud dhoondh leta hai.
+4. Key ko Step 3 wale `BUFFER_API_KEY` secret mein add kar dein. Key expire honay se
+   pehle (1 saal baad) nayi key bana kar secret update karna hoga.
 
 ### Step 5: Pehla test run
 1. Repo mein **Actions** tab → **Weekly Blog (Free Auto Publish)** → **Run workflow**.
@@ -87,7 +88,7 @@ Buffer secrets na dein to blog publish hoga, sirf social post skip hoga.
 | Workflow red / fail | Actions tab mein run khol kar error parhein. Aksar wajah: `GEMINI_API_KEY` ghalat ya missing. |
 | Gemini quota error | Free tier ki rozana limit hafte mein 1 blog ke liye bohat zyada hai; agar phir bhi aaye to agle din dobara Run workflow karein. |
 | FTP upload fail | `FTP_HOST/USERNAME/PASSWORD` check karein; cPanel mein FTP account test karein. Kuch hosts FTPS mangte hain — hosting support se poochein. |
-| Blog publish, social post nahi | Buffer secrets check karein; Instagram ke liye account Business/Creator hona chahiye aur Facebook Page se linked. |
+| Blog publish, social post nahi | `BUFFER_API_KEY` secret aur Buffer mein connected channels check karein; Instagram ke liye account Business/Creator hona chahiye aur Facebook Page se linked. |
 | Naya article listing mein nahi | Browser cache clear karein (Ctrl+F5). `blog.html` upload hua ya nahi, FTP step ka log dekhein. |
 
 ## Files ki tafseel
