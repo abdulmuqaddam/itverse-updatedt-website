@@ -1,6 +1,18 @@
 /* IT Verse blog posts data — newest first. The weekly automation prepends new posts here. */
 window.BLOG_POSTS = [
   {
+    "slug": "how-barcode-billing-speeds-up-general-store-counter",
+    "title": "How Barcode Billing Speeds Up a General Store Counter",
+    "category": "Business/POS Tips",
+    "date": "2026-12-29",
+    "excerpt": "Learn how implementing a barcode billing system reduces customer wait times, eliminates pricing errors, and keeps your retail inventory accurate.",
+    "keywords": "barcode billing, general store POS, retail checkout speed, POS software Pakistan, inventory management, retail billing system",
+    "icon": "📦",
+    "cover": "assets/img/blog/food-delivery.jpg",
+    "read": 4,
+    "url": "blog/how-barcode-billing-speeds-up-general-store-counter.html"
+  },
+  {
     "slug": "what-parents-should-look-for-in-a-computer-course-for-kids",
     "title": "What Parents Should Look for in a Computer Course for Kids",
     "category": "Training",
