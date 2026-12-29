@@ -1,6 +1,18 @@
 /* IT Verse blog posts data — newest first. The weekly automation prepends new posts here. */
 window.BLOG_POSTS = [
   {
+    "slug": "5-signs-your-restaurant-has-outgrown-paper-orders",
+    "title": "5 Signs Your Restaurant Has Outgrown Paper Orders",
+    "category": "Business/POS Tips",
+    "date": "2026-12-29",
+    "excerpt": "Running a restaurant with paper order pads works fine at the start, but growth brings bottlenecks. Here are five clear signs it is time to upgrade your operations.",
+    "keywords": "restaurant POS, paper orders, POS system Sahiwal, IT Verse Solutions, restaurant management, small business tips",
+    "icon": "📦",
+    "cover": "assets/img/blog/restaurant.jpg",
+    "read": 3,
+    "url": "blog/5-signs-your-restaurant-has-outgrown-paper-orders.html"
+  },
+  {
     "slug": "how-ai-tools-are-changing-small-businesses-in-pakistan",
     "title": "How AI Tools Are Changing Small Businesses in Pakistan",
     "category": "Tech",
