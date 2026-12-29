@@ -1,6 +1,18 @@
 /* IT Verse blog posts data — newest first. The weekly automation prepends new posts here. */
 window.BLOG_POSTS = [
   {
+    "slug": "web-development-vs-app-development-which-should-you-learn-first",
+    "title": "Web Development vs App Development: Which Should You Learn First?",
+    "category": "IT Skills",
+    "date": "2026-12-29",
+    "excerpt": "Confused about whether to start your programming journey with websites or mobile applications? Compare web and app development to find your ideal path.",
+    "keywords": "web development, app development, learn programming, IT skills Sahiwal, software training",
+    "icon": "💻",
+    "cover": "assets/img/blog/mobile-app.jpg",
+    "read": 3,
+    "url": "blog/web-development-vs-app-development-which-should-you-learn-first.html"
+  },
+  {
     "slug": "5-signs-your-restaurant-has-outgrown-paper-orders",
     "title": "5 Signs Your Restaurant Has Outgrown Paper Orders",
     "category": "Business/POS Tips",
